@@ -1,0 +1,165 @@
+version: v0.4
+
+project:
+  name: "Which Step Broke the Agent? Final verdicts about the steps of a failed run"
+  description: >-
+    An agent takes finitely many steps, each with an answer from a finite alphabet of at least
+    two symbols and independent random inputs at the steps. The recorded run has positive
+    probability and fails. The probabilities of the next answer are known after every history. The
+    way in which the agent turns random inputs into answers is not known, and neither is the
+    list of further variables in a finer description of the agent. A verdict that a group of
+    steps is an actual cause of the failure is called final if it is the same for every agent
+    with these probabilities, in every refinement of its structural model that keeps all
+    interventions on the recorded steps, almost surely given the run. For the three definitions
+    of Halpern and Pearl (2001, 2005 and 2015) the project gives an exact test for final
+    verdicts, computed backward from the complete histories. A single step can have a final
+    yes, but no single step has a final no. A group of two or more steps never has a final
+    yes. For each of the three definitions the project gives the condition for a final no
+    for such a group. It also characterizes when it is certain that at least one member of
+    a group belongs to a cause. If a verdict is not
+    final, a single compatible sampler gives each answer positive conditional probability
+    in a suitable refinement, possibly a different refinement for each answer. The project contains
+    the proofs of further results of the same paper, on replays with the old random inputs,
+    sampling rules, refinements of structural models and the inputs that a step uses.
+  authors:
+    - Ryan Saklad
+  responsible_maintainers:
+    - Ryan Saklad
+  license: Apache-2.0
+
+classification:
+  arxiv: [cs.AI, cs.LO, math.PR]
+  msc2020: [68T37, 62D20]
+
+sources:
+  - title: "Which Step Broke the Agent? What We Can Still Say When the Log or the Randomness Changes"
+    authors:
+      - Ryan Saklad
+    id: "Which Step Broke the Agent? (manuscript, 2026)"
+    type: paper
+    location: "Theorem 1, Theorem 2 and Corollary 3; RESULTS.md lists the other results"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      The paper first presents the results. The author of the paper is the author of this
+      project.
+  - title: "Causes and explanations: a structural-model approach. Part I: Causes"
+    authors:
+      - Joseph Y. Halpern
+      - Judea Pearl
+    id: "UAI 2001"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "The original definition of actual cause."
+  - title: "Causes and explanations: a structural-model approach. Part I: Causes"
+    authors:
+      - Joseph Y. Halpern
+      - Judea Pearl
+    id: "British Journal for the Philosophy of Science 56(4):843-887, 2005"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "The updated definition of actual cause."
+  - title: "A modification of the Halpern-Pearl definition of causality"
+    authors:
+      - Joseph Y. Halpern
+    id: "arXiv:1505.00162"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "The modified definition of actual cause."
+
+related_formalizations:
+  - id: "https://github.com/formal-applied-math/formal-mathfin/blob/ed3dd859c95bd4ab2a05441e93b8c9ec731f70a7/MathFin/Probability/Laws/Quantile.lean"
+    relationship: adapts
+    note: >-
+      The inverse distribution function section adapts Raphael Coelho's MathFin
+      results on quantiles and the probability integral transform under Apache-2.0.
+      These auxiliary results support the sampling constructions.
+
+status:
+  scope: >-
+    The three theorems of Challenge.lean are the central results of the paper. The rest of the
+    project holds the proofs of the other results that the paper marks as checked in Lean. The
+    project checks finite reductions, probability estimates for repeated tests and selected
+    operation counts. The paper gives the Turing-time and hardness arguments. The counts from
+    public records and the enumerations by programs are not part of the project. Counts of
+    unfinished proofs refer to the solution and its dependencies. Challenge.lean is the
+    independent statement file with three intentional placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: WhichStep.Main.one_step
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: WhichStep.Main.every_group
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: WhichStep.Main.at_least_one
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        Claude and OpenAI Codex developed proofs and programs under the author’s direction.
+        Lean checked the formal proofs.
+  notes: >-
+    Most of the arguments, the proofs in Lean, the programs and the texts were produced with AI
+    systems, under the direction of the author, who is responsible for the whole content.
+
+fidelity:
+  divergences: >-
+    Steps are counted from zero. Random inputs, new variables and their values are types in the
+    lowest universe. The random inputs of all steps have the same law, which is no restriction.
+    A compatible sampler has to give the known probabilities after histories with fewer answers
+    than the run has steps. The grader is a function on all lists of answers, and only its values
+    on complete runs matter. Positive conditional probability is stated for sets that are not
+    claimed to be measurable. Theorem 2 is stated for the empty group as well. README.md compares
+    every sentence of the three theorems with the statement in Lean.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    AI systems compared the statements of Challenge.lean with the text of the paper, sentence by
+    sentence. The paper has not been peer reviewed.
+
+alignment:
+  namespace: WhichStep.Main
+  statements:
+    - source: "Theorem 1 (One step)"
+      lean: WhichStep.Main.one_step
+      module: Solution
+      status: proved
+      note: >-
+        For one step, a yes is final exactly when some change of its answer leads to a history
+        with the mark Force. A no is never final. The statement also covers the certain no of
+        the modified test in the original model, and it gives one sampler for which both
+        answers have positive probability when the marks do not decide.
+    - source: "Theorem 2 (Every group)"
+      lean: WhichStep.Main.every_group
+      module: Solution
+      status: proved
+      note: >-
+        For a group of two or more steps a yes is never final. A no is final under the modified
+        definition when the mark holds with a budget of one edit less than the group has members,
+        under the updated definition when it holds with a budget of the number of members, and
+        under the original definition always. The statement also says what the marks mean for the
+        original model. When neither verdict is final, a single sampler works for both
+        answers, each in a suitable refinement.
+    - source: "Corollary 3 (At least one of these)"
+      lean: WhichStep.Main.at_least_one
+      module: Solution
+      status: proved
+      note: >-
+        It is certain that some member of the group belongs to a cause exactly when the mark
+        holds with a budget of the number of members.

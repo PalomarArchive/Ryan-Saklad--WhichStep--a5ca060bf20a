@@ -1,0 +1,20 @@
+name = "whichstep"
+version = "0.1.0"
+description = "Which verdicts about the steps of a failed agent run survive hidden randomness and added variables"
+keywords = ["actual causation", "structural models", "agents"]
+license = "Apache-2.0"
+defaultTargets = ["WhichStep", "Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "WhichStep"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

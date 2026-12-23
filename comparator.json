@@ -1,0 +1,10 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WhichStep.Main.one_step",
+    "WhichStep.Main.every_group",
+    "WhichStep.Main.at_least_one"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
