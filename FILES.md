@@ -5,8 +5,8 @@ theorem in this file. `RESULTS.md` gives the names of the theorems.
 
 | File | Lines | Needed for |
 |---|---:|---|
-| `Challenge.lean` | 288 | the statements of Theorem 1, Theorem 2, Corollary 3 |
-| `Solution.lean` | 892 | **Theorem 1**, **Theorem 2**, **Corollary 3** |
+| `Challenge.lean` | 299 | the statements of Theorem 1, Theorem 2, Corollary 3 and the scope comparisons |
+| `Solution.lean` | 1866 | **Theorem 1**, **Theorem 2**, **Corollary 3** and the scope comparisons |
 | `WhichStep.lean` | 792 | imports all files of the folder `WhichStep` |
 | `WhichStep/Basic/Analysis.lean` | 34 | Proposition 83, Few uncertain histories |
 | `WhichStep/Basic/Architecture.lean` | 387 | Example 78, Theorem 79, Proposition 91, Theorem 92, Theorem 124, Remark 125 and 3 other results |
@@ -807,7 +807,7 @@ theorem in this file. `RESULTS.md` gives the names of the theorems.
 | `LICENSE` | States the terms for distributing and adapting the proofs |
 | `README.md` | Compares the three central statements with the paper and explains the build |
 | `RESULTS.md` | Maps the results of the paper to declarations |
-| `comparator.json` | Selects the three central statements, their solutions and permitted axioms |
+| `comparator.json` | Selects the statements, their solutions and permitted axioms |
 | `formalization.yaml` | Records sources, authorship, automation, scope and review status |
 | `lake-manifest.json` | Pins the exact dependency revisions |
 | `lakefile.toml` | Defines the WhichStep, Challenge and Solution build targets |

@@ -3,24 +3,18 @@ version: v0.4
 project:
   name: "Which Step Broke the Agent? Final verdicts about the steps of a failed run"
   description: >-
-    An agent takes finitely many steps, each with an answer from a finite alphabet of at least
-    two symbols and independent random inputs at the steps. The recorded run has positive
-    probability and fails. The probabilities of the next answer are known after every history. The
-    way in which the agent turns random inputs into answers is not known, and neither is the
-    list of further variables in a finer description of the agent. A verdict that a group of
-    steps is an actual cause of the failure is called final if it is the same for every agent
-    with these probabilities, in every refinement of its structural model that keeps all
-    interventions on the recorded steps, almost surely given the run. For the three definitions
-    of Halpern and Pearl (2001, 2005 and 2015) the project gives an exact test for final
-    verdicts, computed backward from the complete histories. A single step can have a final
-    yes, but no single step has a final no. A group of two or more steps never has a final
-    yes. For each of the three definitions the project gives the condition for a final no
-    for such a group. It also characterizes when it is certain that at least one member of
-    a group belongs to a cause. If a verdict is not
-    final, a single compatible sampler gives each answer positive conditional probability
-    in a suitable refinement, possibly a different refinement for each answer. The project contains
-    the proofs of further results of the same paper, on replays with the old random inputs,
-    sampling rules, refinements of structural models and the inputs that a step uses.
+    Which steps caused a failed agent run? The run has positive probability and finitely
+    many steps, each drawing an answer from a finite alphabet of at least two symbols.
+    The distribution of the next answer is known after every history. A verdict is final
+    if it holds almost surely given the run for every sampler that realizes these distributions
+    with independent inputs and every refinement preserving old interventions. Equations
+    read only inputs and variables of lower natural-number rank. A backward pass decides
+    final verdicts for the original, updated and modified Halpern–Pearl tests. A single step
+    can have a final yes but never a final no. A group of two or more steps never has a
+    final yes. The tests characterize when a group has a final
+    no and when at least one member must belong to a cause. Finite and infinitary versions
+    yield the same final verdicts even when refinements may add infinitely many variables.
+    They agree pointwise on finite variable sets and can disagree at a fixed countable refinement.
   authors:
     - Ryan Saklad
   responsible_maintainers:
@@ -35,14 +29,14 @@ sources:
   - title: "Which Step Broke the Agent? What We Can Still Say When the Log or the Randomness Changes"
     authors:
       - Ryan Saklad
-    id: "Which Step Broke the Agent? (manuscript, 2026)"
+    id: "https://hexagonmath.org/2612.06816v1"
     type: paper
     location: "Theorem 1, Theorem 2 and Corollary 3; RESULTS.md lists the other results"
     relationship: formalizes
     author_endorsement: participated
     note: >-
-      The paper first presents the results. The author of the paper is the author of this
-      project.
+      The three numbered claims come from this paper. The finite interpretations and their
+      comparison with the infinitary tests are supplements to those claims.
   - title: "Causes and explanations: a structural-model approach. Part I: Causes"
     authors:
       - Joseph Y. Halpern
@@ -51,7 +45,7 @@ sources:
     type: paper
     relationship: background
     author_endorsement: not-contacted
-    note: "The original definition of actual cause."
+    note: "Source of the original test."
   - title: "Causes and explanations: a structural-model approach. Part I: Causes"
     authors:
       - Joseph Y. Halpern
@@ -60,7 +54,7 @@ sources:
     type: paper
     relationship: background
     author_endorsement: not-contacted
-    note: "The updated definition of actual cause."
+    note: "Source of the updated test."
   - title: "A modification of the Halpern-Pearl definition of causality"
     authors:
       - Joseph Y. Halpern
@@ -68,7 +62,7 @@ sources:
     type: paper
     relationship: background
     author_endorsement: not-contacted
-    note: "The modified definition of actual cause."
+    note: "Source of the modified test."
 
 related_formalizations:
   - id: "https://github.com/formal-applied-math/formal-mathfin/blob/ed3dd859c95bd4ab2a05441e93b8c9ec731f70a7/MathFin/Probability/Laws/Quantile.lean"
@@ -80,13 +74,15 @@ related_formalizations:
 
 status:
   scope: >-
-    The three theorems of Challenge.lean are the central results of the paper. The rest of the
-    project holds the proofs of the other results that the paper marks as checked in Lean. The
-    project checks finite reductions, probability estimates for repeated tests and selected
-    operation counts. The paper gives the Turing-time and hardness arguments. The counts from
+    The first three statements of Challenge.lean are the central results of the paper under
+    infinitary extensions of the cited tests. The next three give agreement on finite models,
+    transfer of the universal verdicts and a separation on a fixed countably infinite refinement.
+    The transfer covers the three central results. RESULTS.md maps the other results to
+    their proofs. These include finite reductions, probability estimates for repeated tests
+    and selected operation counts. The paper gives the Turing-time and hardness arguments. The counts from
     public records and the enumerations by programs are not part of the project. Counts of
     unfinished proofs refer to the solution and its dependencies. Challenge.lean is the
-    independent statement file with three intentional placeholders.
+    independent statement file with six intentional placeholders.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -106,6 +102,21 @@ status:
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
       comparator_config: comparator.json
+    - declaration: WhichStep.Main.finite_agreement
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: WhichStep.Main.finite_verdicts
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: WhichStep.Main.countable_separation
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
 
 automation:
   methods:
@@ -119,19 +130,25 @@ automation:
 
 fidelity:
   divergences: >-
+    The infinitary extensions allow infinite candidate causes, contingencies, changes and
+    restoration holds. In at_least_one the cause containing a step may include infinitely
+    many added variables. The updated test checks every part of the contingency. The finite
+    tests restrict these sets to be finite throughout, including minimality checks.
+    RefinementScope.finite limits the number of added variables without restricting their
+    value types or the context space.
     Steps are counted from zero. Random inputs, new variables and their values are types in the
-    lowest universe. The random inputs of all steps have the same law, which is no restriction.
+    lowest universe. The independent inputs at all steps have a common law.
     A compatible sampler has to give the known probabilities after histories with fewer answers
     than the run has steps. The grader is a function on all lists of answers, and only its values
-    on complete runs matter. Positive conditional probability is stated for sets that are not
-    claimed to be measurable. Theorem 2 is stated for the empty group as well. README.md compares
-    every sentence of the three theorems with the statement in Lean.
+    on complete runs matter. Positive conditional probability uses outer measure.
+    Theorem 2 covers the empty group too.
 
 review:
   status: agent-reviewed
   notes: >-
-    AI systems compared the statements of Challenge.lean with the text of the paper, sentence by
-    sentence. The paper has not been peer reviewed.
+    AI systems compared the three numbered results with the paper and checked the quantifiers
+    of the additional scope results. An automated reviewer suggested the countable example.
+    The paper has not been peer reviewed. Priority for the formalization is unknown.
 
 alignment:
   namespace: WhichStep.Main
@@ -161,5 +178,26 @@ alignment:
       module: Solution
       status: proved
       note: >-
-        It is certain that some member of the group belongs to a cause exactly when the mark
-        holds with a budget of the number of members.
+        For every sampler and refinement, almost surely some member belongs to a cause,
+        exactly when the mark holds with the full group budget. The member may vary
+        with the sampler, refinement and inputs.
+    - source: "Scope comparison on finite variable sets"
+      lean: WhichStep.Main.finite_agreement
+      module: Solution
+      status: proved
+      note: "For each version both passing and minimal causation agree at every context."
+    - source: "Finite forms of the three central claims"
+      lean: WhichStep.Main.finite_verdicts
+      module: Solution
+      status: proved
+      note: >-
+        Both final verdicts and unavoidable blame transfer under both refinement scopes.
+        When neither verdict is final, both positive-mass witnesses can add finitely many variables.
+    - source: "Countable conjunction example"
+      lean: WhichStep.Main.countable_separation
+      module: Solution
+      status: proved
+      note: >-
+        In one countably infinite refinement the step is a singleton cause under the original
+        and updated tests. It belongs to an infinite minimal cause under the modified test.
+        For each version the finite test finds no cause in that refinement.

@@ -174,3 +174,8 @@ All names begin with `WhichStep.`, which the table leaves out.
 | Scores, normality, abstractions | `Structural.earlier_degree_moves`, `Structural.lamp_earlierDegree`, `Structural.normalPasses_iff`, `Structural.normalCause_iff`, `Structural.normal_iff_old`, `Structural.normal_depends_on_order`, `Structural.refines_iff_abstracts`, `Structural.freedom_in_blocks`, `Structural.Abstracts.cause`, `Structural.older_causes_vanish` |
 | Short and long lists | `Replay.stayingIsForced`, `Replay.fewLawsForceStaying`, `Replay.noFiniteListIsEnough`, `Replay.longListsComeClose`, `Replay.longLists_gumbel`, `Replay.allowedChancesAreAProgram`, `Replay.Examples.fourToken_two_laws`, `Replay.Examples.fourToken_stay_laws`, `Replay.Examples.fourToken_mixed_laws`, `Replay.Examples.fourToken_gumbel`, `Basic.BanInvariance.Examples.even_rankings` |
 | The least number of reads T^* | `Parents.recovers_leastReads`, `Parents.recovers_of_random_tree`, `Parents.ParentLaw.ae_dependsOn`, `Parents.finitePopulationsSuffice`, `Parents.leastReads_everyLaw`, `Parents.failure_attempt_le`, `Parents.failure_timeouts_le`, `Parents.failure_exploreStage_le` |
+
+## Scope comparisons in Solution.lean
+
+The additional challenges are `Main.finite_agreement`, `Main.finite_verdicts`, `Main.countable_separation`.
+The direct finite forms of the three numbered results are `Main.one_step_finite`, `Main.every_group_finite`, `Main.at_least_one_finite`.
